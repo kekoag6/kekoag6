@@ -18,11 +18,13 @@
 
 I'm a cybersecurity practitioner who learns by doing. These projects cover the full defensive cycle: finding and fixing vulnerabilities, hunting for attackers in real telemetry, and turning what I find into detections. Each repository includes the queries, scripts, and evidence behind the work. Two of the hunts are AI-orchestrated intrusions; in the most recent, the attacking agent's own activity log claimed successes the target systems had refused, so every claim it made had to be checked against the records of the system it touched.
 
+The newest repositories turn the same standard on AI itself: an alert-triage prototype that cannot close an alert without passing checks a person can read, retrieval over detection content that is tested like a security product, and detection rules for AI coding agents being turned against the machine they run on.
+
 Across all of it I try to hold one standard: **separate what the telemetry proves from what it can't show, and say which is which.** "No evidence of exfiltration" and "no visibility into exfiltration" are different findings, and only one of them lets you close an incident.
 
 - 🎓 **Education:** M.S. Cybersecurity and Information Assurance (WGU) · BBA in Management, University of Hawaiʻi at Mānoa (Shidler College of Business)
 - 🛡️ **Certifications:** CompTIA CySA+, PenTest+, Security+ · ISC2 CC · Google Cybersecurity
-- 🔎 **Focus areas:** threat hunting, incident response, detection engineering, digital forensics, vulnerability management
+- 🔎 **Focus areas:** threat hunting, incident response, detection engineering, digital forensics, vulnerability management, AI and agent security
 - 🛠️ **Side project:** building **Rosterborn**, a fantasy football app, with heavy AI assistance and mild stubbornness
 - 🏃 **Outside of work:** running, volleyball, and taking fantasy football more seriously than is defensible. Vibe coding is the hobby now — mostly a retired gamer these days.
 
@@ -50,7 +52,17 @@ Across all of it I try to hold one standard: **separate what the telemetry prove
 
 | Project | What it shows |
 |---|---|
+| **[Agent and MCP Abuse Detections](https://github.com/kekoag6/agent-abuse-detections)** | Five original rules, each in Sigma and KQL, for AI coding agents and MCP servers turned against the host they run on: an MCP server spawning a shell, an MCP client config written by something other than the client, an AI CLI started with permission-bypass flags (the Nx "s1ngularity" pattern of August 2025), an agent process reading SSH keys or cloud credentials, and an MCP server registered from a temp folder. Tested on **33 synthetic cases — 17 that must fire and 16 look-alikes that must not** (a Vite dev server spawning `cmd`, a person opening their own SSH key), with both test runners checked by breaking rules on purpose. Every behaviour cites the vendor documentation it came from. Not yet run in a live Defender or Sentinel tenant. |
+| **[Detection Home Lab](https://github.com/kekoag6/detection-homelab)** | A detection-engineering lab designed for an Apple Silicon Mac: six exercises pinned to specific Atomic Red Team tests (LSASS dump, scheduled-task and cron persistence, password spray, Kerberoasting, rogue domain admin), each with Sigma and KQL detections, plus seven custom Wazuh rules, a 51-step build guide, hash-checked installers, and a network-isolation check the exercise runners refuse to run without. **Designed and statically validated, not yet built or run** — the README says so before anything else. |
 | **[Sentinel SOC Visibility Workbooks](https://github.com/kekoag6/Sentinel-SOC-Visibility-Workbooks)** | Four deployable Microsoft Sentinel workbooks turning Defender and flow telemetry into geographic triage views: inbound authentication origins, outbound C2 fan-in, exfiltration by byte volume, and allowed inbound traffic matched against threat intelligence. Commented KQL, deduplicated TI joins, companion grids for every map. |
+
+## 🤖 AI Security Engineering
+
+| Project | What it shows |
+|---|---|
+| **[triage-agents: Agent-Assisted Alert Triage](https://github.com/kekoag6/triage-agents)** | A prototype where a planner picks investigation steps, read-only workers query the logs under evidence contracts that must cite the exact rows behind each finding, and a judge proposes a verdict, all inside a policy layer that can only move an alert *toward* a human. Scored on eight held-out alert sets written by separate agents with no access to the code. Accuracy was modest (31–63% strict, reported as-is); the finding is that the policy layer **blocked all 12 cases where the local model called a malicious alert benign**, including two prompt injections that fooled the model. Containment only ever reaches an approval queue. |
+| **[detection-rag: Retrieval over Detection Content](https://github.com/kekoag6/detection-rag)** | Question answering over **3,359 real documents** (SigmaHQ rules, Sentinel hunting queries, ATT&CK v20.1), built and tested like a security product. Access control is enforced at retrieval time, and tests prove a lower-clearance caller's rankings are byte-identical to a corpus without the restricted notes. A hash-chained audit log, injection quarantine at ingest, citation checks, and a security suite run against a deliberately obedient model, with every defence shown failing when it is switched off. Every metric carries a 95% interval, and the gains that didn't clear are reported as not clear. |
+| **[Security Lab Console](https://github.com/kekoag6/security-lab-console)** | One interface over the projects above, with a static demo that opens straight from the file: a KQL hunting console over synthetic log tables, a Wireshark-style packet reader, Windows Security and Sysmon event walkthroughs, an incident case tool that exports a report with SHA-256 over every preserved log row, and an ATT&CK coverage matrix. Its RAG pages run detection-rag's real security tests at build time and turn red on a failure instead of showing a hard-coded pass. All data is synthetic. |
 
 ## ⚠️ Vulnerability Management and Hardening
 
@@ -73,10 +85,12 @@ Across all of it I try to hold one standard: **separate what the telemetry prove
   <img src="https://img.shields.io/badge/Microsoft%20Sentinel-0078D4?style=flat-square" alt="Microsoft Sentinel" />
   <img src="https://img.shields.io/badge/Defender%20for%20Endpoint-0078D4?style=flat-square" alt="Microsoft Defender for Endpoint" />
   <img src="https://img.shields.io/badge/KQL-0078D4?style=flat-square" alt="KQL" />
+  <img src="https://img.shields.io/badge/Sigma-4B5563?style=flat-square" alt="Sigma" />
   <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square" alt="Azure" />
   <img src="https://img.shields.io/badge/AWS-FF9900?style=flat-square" alt="AWS" />
   <img src="https://img.shields.io/badge/Tenable-00A5B5?style=flat-square" alt="Tenable" />
   <img src="https://img.shields.io/badge/Wazuh-005C8A?style=flat-square" alt="Wazuh" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square" alt="PowerShell" />
   <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash" />
   <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
